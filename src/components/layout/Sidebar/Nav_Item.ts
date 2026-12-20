@@ -22,7 +22,7 @@ export const NAV_ITEMS: SidebarSectionData[] = [
     section: null,
     entries: [
       {
-        to: "/dashboard",
+        to: "/",
         label: "Dashboard",
         icon: LayoutDashboard,
         end: true,
@@ -38,7 +38,6 @@ export const NAV_ITEMS: SidebarSectionData[] = [
         badge: "8",
         items: [
           { to: "/products", label: "Semua Produk" },
-          { to: "/products/create", label: "Tambah Produk" },
           { to: "/categories", label: "Kategori" },
           { to: "/brands", label: "Brand" },
           { to: "/attributes", label: "Atribut Produk" },

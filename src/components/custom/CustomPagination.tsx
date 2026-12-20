@@ -1,51 +1,42 @@
-
-import { ChevronLeft, ChevronRight } from "lucide-react";
-import { cn } from "@/lib/utils";
+// src/components/custom/CustomPagination.tsx
+import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { cn } from '@/lib/utils'
 import {
   Pagination as PaginationPrimitive,
   PaginationContent,
   PaginationItem,
   PaginationLink,
   PaginationEllipsis,
-} from "@/components/ui/pagination";
+} from '@/components/ui/pagination'
 
-type PageCell = number | "ellipsis";
+type PageCell = number | 'ellipsis'
 
 /** Sisipan … sesuai pola desain: 1 2 3 … 52 */
 const getPageCells = (totalPages: number, current: number): PageCell[] => {
   if (totalPages <= 6) {
-    return Array.from({ length: totalPages }, (_, i) => i + 1);
+    return Array.from({ length: totalPages }, (_, i) => i + 1)
   }
   if (current <= 3) {
-    return [1, 2, 3, 4, "ellipsis", totalPages];
+    return [1, 2, 3, 4, 'ellipsis', totalPages]
   }
   if (current >= totalPages - 2) {
-    return [
-      1,
-      "ellipsis",
-      totalPages - 3,
-      totalPages - 2,
-      totalPages - 1,
-      totalPages,
-    ];
+    return [1, 'ellipsis', totalPages - 3, totalPages - 2, totalPages - 1, totalPages]
   }
-  return [
-    1,
-    "ellipsis",
-    current - 1,
-    current,
-    current + 1,
-    "ellipsis",
-    totalPages,
-  ];
-};
+  return [1, 'ellipsis', current - 1, current, current + 1, 'ellipsis', totalPages]
+}
 
 export interface CustomPaginationProps {
-  page: number;
-  totalPages: number;
-  onPageChange: (page: number) => void;
-  className?: string;
+  page: number
+  totalPages: number
+  onPageChange: (page: number) => void
+  className?: string
 }
+
+const baseBtn =
+  'size-9 rounded-lg border border-border bg-background p-0 text-sm font-medium text-foreground transition-colors hover:bg-muted'
+
+const activeBtn =
+  'border-transparent bg-primary text-primary-foreground hover:bg-primary hover:text-primary-foreground'
 
 const CustomPagination = ({
   page,
@@ -53,37 +44,33 @@ const CustomPagination = ({
   onPageChange,
   className,
 }: CustomPaginationProps) => {
-  // Tidak perlu render jika hanya 1 halaman
-  if (totalPages <= 1) return null;
+  if (totalPages <= 1) return null
 
-  const pageCells = getPageCells(totalPages, page);
+  const pageCells = getPageCells(totalPages, page)
 
   const handleClick = (e: React.MouseEvent, targetPage: number) => {
-    e.preventDefault();
-    onPageChange(targetPage);
-  };
+    e.preventDefault()
+    onPageChange(targetPage)
+  }
 
   return (
-    <PaginationPrimitive className={cn("mt-2", className)}>
+    <PaginationPrimitive className={cn(className)}>
       <PaginationContent className="gap-1.5">
-        {/* Tombol Previous */}
+        {/* Previous */}
         <PaginationItem>
           <PaginationLink
             href="#"
             onClick={(e) => handleClick(e, page - 1)}
             aria-label="Halaman sebelumnya"
-            className={cn(
-              "size-9 border border-border p-0",
-              page <= 1 && "pointer-events-none opacity-50"
-            )}
+            className={cn(baseBtn, page <= 1 && 'pointer-events-none opacity-50')}
           >
             <ChevronLeft className="size-4" />
           </PaginationLink>
         </PaginationItem>
 
-        {/* Angka & Ellipsis */}
+        {/* Angka & ellipsis */}
         {pageCells.map((cell, index) =>
-          cell === "ellipsis" ? (
+          cell === 'ellipsis' ? (
             <PaginationItem key={`ellipsis-${index}`}>
               <PaginationEllipsis className="size-9 text-muted-foreground" />
             </PaginationItem>
@@ -94,35 +81,28 @@ const CustomPagination = ({
                 isActive={cell === page}
                 onClick={(e) => handleClick(e, cell)}
                 aria-label={`Halaman ${cell}`}
-                className={cn(
-                  "size-9 border border-border p-0",
-                  cell === page &&
-                    "border-transparent bg-promo text-promo-foreground hover:bg-promo hover:text-promo-foreground"
-                )}
+                className={cn(baseBtn, cell === page && activeBtn)}
               >
                 {cell}
               </PaginationLink>
             </PaginationItem>
-          )
+          ),
         )}
 
-        {/* Tombol Next */}
+        {/* Next */}
         <PaginationItem>
           <PaginationLink
             href="#"
             onClick={(e) => handleClick(e, page + 1)}
             aria-label="Halaman berikutnya"
-            className={cn(
-              "size-9 border border-border p-0",
-              page >= totalPages && "pointer-events-none opacity-50"
-            )}
+            className={cn(baseBtn, page >= totalPages && 'pointer-events-none opacity-50')}
           >
             <ChevronRight className="size-4" />
           </PaginationLink>
         </PaginationItem>
       </PaginationContent>
     </PaginationPrimitive>
-  );
-};
+  )
+}
 
-export default CustomPagination;
+export default CustomPagination

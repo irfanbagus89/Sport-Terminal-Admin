@@ -58,7 +58,7 @@ const renderItems = (items: DropDownMenuItem[]) =>
     ) : (
       <DropdownMenuItem
         key={`${item.label}-${index}`}
-        onSelect={item.href ? undefined : item.onSelect}
+        onClick={item.href ? undefined : item.onSelect}
         disabled={item.disabled}
         render={item.href ? <Link to={item.href} /> : undefined}
         className={itemClasses}

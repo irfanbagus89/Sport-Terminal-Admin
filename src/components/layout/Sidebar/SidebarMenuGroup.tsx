@@ -1,24 +1,27 @@
-import { ChevronDown } from 'lucide-react'
+import { ChevronDown } from "lucide-react";
 import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
-} from '@/components/ui/collapsible'
-import { Button } from '@/components/ui/button'
-import { cn } from '@/lib/utils'
-import SidebarItem from './SidebarItem'
-import type { SidebarGroupEntry } from './types'
+} from "@/components/ui/collapsible";
+import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+import SidebarItem from "./SidebarItem";
+import type { SidebarGroupEntry } from "./types";
 
 type Props = SidebarGroupEntry & {
-  /** Buka panel secara default saat mount (dipakai untuk auto-open grup aktif) */
-  defaultOpen?: boolean
-}
+  /** Buka panel secara default saat mount */
+  defaultOpen?: boolean;
+  /** Apakah grup ini punya child yang sedang aktif */
+  active?: boolean;
+};
 
 const SidebarMenuGroup = ({
   group,
   icon: Icon,
   items,
   defaultOpen = false,
+  active = false,
 }: Props) => {
   return (
     <Collapsible defaultOpen={defaultOpen} className="group/group">
@@ -27,16 +30,26 @@ const SidebarMenuGroup = ({
           <Button
             variant="ghost"
             className={cn(
-              'flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium',
-              'text-slate-200 hover:bg-slate-800 hover:text-white',
+              "flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors",
+              active
+                ? "bg-white text-slate-900 hover:bg-white hover:text-slate-900"
+                : "text-slate-200 hover:bg-slate-800 hover:text-white",
             )}
           >
-            <Icon size={16} className="shrink-0 text-slate-400" />
+            <Icon
+              size={16}
+              className={cn(
+                "shrink-0",
+                active ? "text-slate-900" : "text-slate-400",
+              )}
+            />
             <span className="flex-1 truncate text-left">{group}</span>
-            
             <ChevronDown
               size={14}
-              className="shrink-0 text-slate-400 transition-transform group-data-[panel-open]/group:rotate-180"
+              className={cn(
+                "shrink-0 transition-transform group-data-panel-open/group:rotate-180",
+                active ? "text-slate-900" : "text-slate-400",
+              )}
             />
           </Button>
         }
@@ -55,7 +68,7 @@ const SidebarMenuGroup = ({
         )}
       </CollapsibleContent>
     </Collapsible>
-  )
-}
+  );
+};
 
-export default SidebarMenuGroup
+export default SidebarMenuGroup;
